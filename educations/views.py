@@ -2,7 +2,7 @@
 from rest_framework.viewsets import ModelViewSet
 
 from educations.models import Course
-from educations.serializers import CourseSerializer, LessonSerializer
+from educations.serializers import CourseSerializer
 
 
 class CourseViewSet(ModelViewSet):
