@@ -5,5 +5,5 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("educations/", include("educations.urls", namespace="educations")),
     path("materials/", include("materials.urls", namespace="materials")),
-    path("users/", include("materials.urls", namespace="users")),
+    path("users/", include("users.urls", namespace="users")),
 ]
