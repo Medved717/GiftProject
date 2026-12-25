@@ -10,10 +10,6 @@ class PaymentSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-
-
-
-
 class UserSerializer(serializers.ModelSerializer):
     password1 = serializers.CharField(write_only=True, style={'input_type': 'password'})
     password2 = serializers.CharField(write_only=True, style={'input_type': 'password'})
