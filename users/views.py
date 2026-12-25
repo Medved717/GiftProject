@@ -1,5 +1,5 @@
 from rest_framework import filters
-from rest_framework.generics import ListAPIView
+from rest_framework.generics import ListAPIView, CreateAPIView
 from users.models import Payment
 from users.serializers import PaymentSerializer
 from django_filters.rest_framework import DjangoFilterBackend
@@ -13,3 +13,6 @@ class PaymentListAPIView(ListAPIView):
     ordering_fields = ['pay_date']
 
 
+class PaymentCreateAPIView(CreateAPIView):
+    serializer_class = PaymentSerializer
+    ordering_fields = ['pay_date']

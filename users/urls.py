@@ -1,17 +1,12 @@
 from django.urls import path
-from rest_framework.routers import SimpleRouter
 
-from educations.views import PaymentViewSet
+from materials.views import LessonCreateAPIView, LessonListAPIView
 from .apps import UsersConfig
-
 
 app_name = UsersConfig.name
 
-router = SimpleRouter()
-router.register('payments/', PaymentViewSet.as_view, 'payments')
-
 urlpatterns = [
-
+    path("payment_create/", LessonCreateAPIView.as_view(), name="payment_create"),
+    path("payments_list/", LessonListAPIView.as_view(), name="payments_list"),
 ]
 
-urlpatterns += router.urls
