@@ -66,6 +66,7 @@ class Payment(models.Model):
     payment_amount = models.PositiveIntegerField(verbose_name='Сумма оплаты',
                                                  validators=[MinValueValidator(1), MaxValueValidator(10_000_000)])
     payment_method = models.CharField(max_length=2, verbose_name='Способ оплаты', choices=METHOD_PAY)
+    owner = models.ForeignKey(User, verbose_name='Владелец урока', on_delete=models.SET_NULL, blank=True, null=True)
 
     class Meta:
         verbose_name = 'Платеж'
