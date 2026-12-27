@@ -1,6 +1,7 @@
 from django.db import models
 
 from educations.models import Course
+from users.models import User
 
 
 class Lesson(models.Model):
@@ -33,6 +34,8 @@ class Lesson(models.Model):
         related_name="lessons",
         null=True,
     )
+
+    owner = models.ForeignKey(User, verbose_name='Владелец урока', on_delete=models.SET_NULL, blank=True, null=True)
 
     class Meta:
         verbose_name = "Урок"
