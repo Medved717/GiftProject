@@ -1,5 +1,7 @@
 from django.db import models
 
+from users.models import User
+
 
 class Course(models.Model):
     title = models.CharField(
@@ -17,6 +19,8 @@ class Course(models.Model):
     description = models.TextField(
         verbose_name="Описание", help_text="Введите описание.", blank=True, null=True
     )
+
+    owner = models.ForeignKey(User, verbose_name='Владелец курса', on_delete=models.SET_NULL, blank=True, null=True)
 
     class Meta:
         verbose_name = "Курс"

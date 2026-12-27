@@ -7,3 +7,7 @@ class LessonSerializer(ModelSerializer):
     class Meta:
         model = Lesson
         fields = "__all__"
+
+    def create(self, validated_data):
+        validated_data['owner'] = self.context['request'].user
+        return Lesson.objects.create(**validated_data)
