@@ -10,6 +10,7 @@ from users.permissions import IsModer, IsOwner
 class LessonListAPIView(ListAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
+    permission_classes = (IsAdminUser | IsModer | IsModer,)
 
 
 class LessonCreateAPIView(CreateAPIView):
