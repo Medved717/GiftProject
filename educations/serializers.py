@@ -12,6 +12,10 @@ class CourseSerializer(ModelSerializer):
     def get_count_lesson(self, instance):
         return instance.lessons.count()
 
+    def create(self, validated_data ):
+        validated_data['owner'] = self.context['request'].user
+        return Course.objects.create(**validated_data )
+
 
     class Meta:
         model = Course
