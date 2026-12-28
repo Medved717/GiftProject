@@ -84,11 +84,14 @@ class Payment(models.Model):
         return f'Оплата от: {self.user} на сумму {self.payment_amount}'
 
 
-    class Subscription(models.Model):
-        user = models.ForeignKey(User, verbose_name='Пользователь', on_delete=models.CASCADE, related_name='subscriptions')
-        course = models.ForeignKey(Course, verbose_name='Курс', on_delete=models.CASCADE, related_name='courses')
+class Subscription(models.Model):
+    user = models.ForeignKey(User, verbose_name='Пользователь', on_delete=models.CASCADE, related_name='subscriptions')
+    course = models.ForeignKey(Course, verbose_name='Курс', on_delete=models.CASCADE, related_name='courses')
 
-        class Meta:
-            verbose_name = 'Подписка'
-            verbose_name_plural = 'Подписки'
-            ordering = ('course',)
+    class Meta:
+        verbose_name = 'Подписка'
+        verbose_name_plural = 'Подписки'
+        ordering = ('course',)
+
+    def __str__(self):
+        return f' Подписка на курс {self.course} пользователя {self.user}'
