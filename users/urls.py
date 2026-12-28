@@ -1,17 +1,17 @@
 from django.urls import path
-from rest_framework.routers import SimpleRouter
-
-from educations.views import PaymentViewSet
+from rest_framework_simplejwt.views import (
+    TokenObtainPairView,
+    TokenRefreshView,
+)
+from rest_framework.permissions import AllowAny
 from .apps import UsersConfig
-
+from .views import PaymentListAPIView, UserAPICreateView
 
 app_name = UsersConfig.name
 
-router = SimpleRouter()
-router.register('payments/', PaymentViewSet.as_view, 'payments')
-
 urlpatterns = [
-
+    path('register/', UserAPICreateView.as_view(), name='register'),
+    path('api/token/', TokenObtainPairView.as_view(permission_classes=(AllowAny,)), name='token_obtain_pair'),
+    path('api/token/refresh/', TokenRefreshView.as_view(permission_classes=(AllowAny,)), name='token_refresh'),
+    path("payments_list/", PaymentListAPIView.as_view(), name="payments_list"),
 ]
-
-urlpatterns += router.urls

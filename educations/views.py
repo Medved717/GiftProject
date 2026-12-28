@@ -1,22 +1,24 @@
 
 from rest_framework.viewsets import ModelViewSet
-from rest_framework.filters import OrderingFilter
-from django_filters.rest_framework import DjangoFilterBackend
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from educations.models import Course
 from educations.serializers import CourseSerializer
-from users.models import Payment
-from users.serializers import PaymentSerializer
+from users.permissions import IsModer, IsOwner
 
 
 class CourseViewSet(ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
 
-
-
-class PaymentViewSet(ModelViewSet):
-    queryset = Payment.objects.all()
-    serializer_class = PaymentSerializer
-    filter_backends = [DjangoFilterBackend, OrderingFilter]
-    filterset_fields = ('paid_course', 'paid_lesson', 'payment_method')
-    ordering_fields = ('pay_date',)
+    def get_permissions(self):
+        if self.action == 'create':
+            self.permission_classes = (IsAdminUser | IsAuthenticated & ~IsModer,)
+        elif self.action == 'update':
+            self.permission_classes = (IsModer | IsAdminUser | IsOwner,)
+        elif self.action == 'retrieve':
+            self.permission_classes = (IsModer | IsAdminUser | IsOwner,)
+        elif self.action == 'list':
+            self.permission_classes = (IsModer | IsAdminUser | IsOwner,)
+        elif self.action == 'destroy':
+            self.permission_classes = (IsAdminUser | IsOwner,)
+        return super().get_permissions()
