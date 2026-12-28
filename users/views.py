@@ -5,7 +5,7 @@ from educations.models import Course
 from users.models import Payment, User
 from users.serializers import PaymentSerializer, UserSerializer
 from django_filters.rest_framework import DjangoFilterBackend
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
@@ -30,6 +30,8 @@ class UserAPICreateView(CreateAPIView):
 
 
 class SubscriptionAPIVIEW(APIView):
+    permission_classes = [IsAuthenticated]
+
     def post(self, *args, **kwargs):
         user = self.request.user
         course_id = self.request.data.get('course').get('pk')
