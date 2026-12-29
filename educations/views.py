@@ -2,6 +2,7 @@
 from rest_framework.viewsets import ModelViewSet
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from educations.models import Course
+from educations.paginators import CoursePaginations
 from educations.serializers import CourseSerializer
 from users.permissions import IsModer, IsOwner
 
@@ -9,6 +10,7 @@ from users.permissions import IsModer, IsOwner
 class CourseViewSet(ModelViewSet):
     queryset = Course.objects.all()
     serializer_class = CourseSerializer
+    pagination_class = CoursePaginations
 
     def get_permissions(self):
         if self.action == 'create':
