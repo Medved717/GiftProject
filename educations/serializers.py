@@ -8,6 +8,7 @@ from users.models import Payment
 class CourseSerializer(ModelSerializer):
     count_lesson = SerializerMethodField()
     lessons_list = LessonSerializer(source='lessons', read_only=True, many=True)
+    subscription = SerializerMethodField(read_only=True)
 
     class Meta:
         model = Course
@@ -15,6 +16,9 @@ class CourseSerializer(ModelSerializer):
 
     def get_count_lesson(self, instance):
         return instance.lessons.count()
+
+    def get_subscription(self, instance):
+        return instance.user.payments
 
     def create(self, validated_data):
         validated_data['owner'] = self.context['request'].user
