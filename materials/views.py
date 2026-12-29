@@ -18,7 +18,7 @@ class LessonListAPIView(ListAPIView):
 class LessonCreateAPIView(CreateAPIView):
     queryset = Lesson.objects.all()
     serializer_class = LessonSerializer
-    permission_classes = (IsAdminUser | IsAuthenticated & ~IsModer)
+    permission_classes = (IsAdminUser | IsAuthenticated & ~IsModer,)
 
 
 class LessonRetrieveAPIView(RetrieveAPIView):

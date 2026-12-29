@@ -7,7 +7,7 @@ class LessonSerializer(ModelSerializer):
     class Meta:
         model = Lesson
         fields = "__all__"
-        validators = [[InvalidLinkValidator('link_on_video')]]
+        validators = [InvalidLinkValidator('link_on_video')]
 
     def create(self, validated_data):
         validated_data['owner'] = self.context['request'].user
