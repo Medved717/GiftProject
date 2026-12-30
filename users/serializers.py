@@ -15,7 +15,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['username', 'password1', 'password2']
+        fields = ['id', 'email', 'password1', 'password2']
 
     User = get_user_model()
 
