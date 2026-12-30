@@ -1,6 +1,6 @@
 from rest_framework import filters
 from rest_framework.generics import ListAPIView, CreateAPIView, get_object_or_404
-from users.models import Subscription
+from users.models import Subscription, Pay
 from educations.models import Course
 from users.models import Payment, User
 from users.serializers import PaymentSerializer, UserSerializer
@@ -56,5 +56,19 @@ class SubscriptionAPIVIEW(APIView):
             Subscription.objects.create(user=user, course=course_item)
 
         return Response({'message': message})
+
+
+class PayAPICreateView(CreateAPIView):
+    queryset = Pay.objects.all()
+    serializer_class = PaySerializer
+
+    def perform_create(self, serializer):
+        payment = serializer.save(user=self.request.user)
+        price = create_stripe_price(payment.amount)
+        session_id, link_on_pay = create_stripe_session(price)
+        payment.session_id = session_id
+        payment.link_on_pay = link_on_pay
+        payment.save()
+
 
 
