@@ -1,6 +1,6 @@
 from rest_framework import serializers
 from django.contrib.auth import get_user_model
-from users.models import Payment, User
+from users.models import Payment, User, Pay
 
 
 class PaymentSerializer(serializers.ModelSerializer):
@@ -15,7 +15,7 @@ class UserSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = User
-        fields = ['username', 'password1', 'password2']
+        fields = ['id', 'email', 'password1', 'password2']
 
     User = get_user_model()
 
@@ -31,3 +31,9 @@ class UserSerializer(serializers.ModelSerializer):
         user.set_password(password)
         user.save()
         return user
+
+
+class PaySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Pay
+        fields = '__all__'
