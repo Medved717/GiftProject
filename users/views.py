@@ -11,6 +11,8 @@ from rest_framework.views import APIView
 
 
 class PaymentListAPIView(ListAPIView):
+    """Эндпоинт списка платежей (Generic)."""
+
     queryset = Payment.objects.all()
     serializer_class = PaymentSerializer
     filter_backends = (DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter)
@@ -19,17 +21,23 @@ class PaymentListAPIView(ListAPIView):
 
 
 class PaymentCreateAPIView(CreateAPIView):
+    """Эндпоинт создания платежа (Generic)."""
+
     serializer_class = PaymentSerializer
     ordering_fields = ['pay_date']
 
 
 class UserAPICreateView(CreateAPIView):
+    """Эндпоинт создания пользователя (Generic)."""
+
     queryset = User.objects.all()
     serializer_class = UserSerializer
     permission_classes = (AllowAny,)
 
 
 class SubscriptionAPIVIEW(APIView):
+    """Эндпоинт создания/удаления подписки (Generic)."""
+
     permission_classes = [IsAuthenticated]
 
     def post(self, *args, **kwargs):
